@@ -402,11 +402,12 @@
 </div></section>
 
 <style>.kp-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.kp-l li{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #E5E2D8;border-radius:12px;background:#fff}.kp-l li.on{border-color:#00CCA3;box-shadow:0 0 0 3px rgba(0,255,204,.18)}.kp-av{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#fff;flex:none}.kp-l b{display:block;font-size:15px;color:#171717}.kp-l small{display:block;font-size:13px;color:#76705F}.kp-l em{margin-left:auto;font-style:normal;font-size:12.5px;color:#76705F;white-space:nowrap}</style>
+<style>#klantprofielen .demo{aspect-ratio:auto;min-height:400px}.ks{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.ks-btn{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border:1.5px solid #00E0B4;border-radius:11px;background:#fff;font-size:15px;font-weight:600;color:#171717;box-shadow:0 0 0 3px rgba(0,255,204,.15)}.ks-btn i{font-style:normal;font-size:12px;color:#55544F}.ks-dd{width:100%;max-width:360px;background:#fff;border:1px solid #E5E2D8;border-radius:14px;box-shadow:0 18px 40px -22px rgba(40,34,20,.35);overflow:hidden}.ks-h{padding:12px 16px 6px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#76705F}.ks-it{display:flex;align-items:center;gap:12px;padding:10px 16px}.ks-it.on{background:#E9FCF6}.ks-av{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;flex:none}.ks-it b{display:block;font-size:15px;color:#171717;font-weight:600}.ks-it small{display:block;font-size:12.5px;color:#76705F}.ks-it em{margin-left:auto;font-style:normal;font-size:12px;color:#76705F;white-space:nowrap}.ks-it.on em{color:#00866E;font-size:16px;font-weight:700}.ks-add{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid #EFEDE6;font-size:14.5px;font-weight:600;color:#00866E}.ks-add span{font-size:18px;line-height:1}@media(max-width:480px){.ks-it em:not(.ck){display:none}}</style>
 <section class="section" id="klantprofielen" data-screen-label="Meerdere klantprofielen"><div class="wrap">
     <div class="row">
       <div class="txt">
-        <h2>Werk je voor meerdere klanten? <span class="mlab soon">Binnenkort</span></h2>
-        <p class="lead">Straks beheer je meerdere klantprofielen onder één account.</p>
+        <h2>Werk je voor meerdere klanten? <span class="mlab now">Nu beschikbaar</span></h2>
+        <p class="lead">Beheer meerdere klantprofielen onder één account.</p>
         <p class="sub">Voor marketingbureaus, freelance marketeers en ondernemers met meerdere merken. Elk profiel heeft zijn eigen bedrijfsprofiel, en Mia werkt per klant in de juiste stijl. Je wisselt met één klik, zonder opnieuw in te loggen.</p>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Eigen huisstijl en tone of voice per klant</span></li>
@@ -419,11 +420,16 @@
       <div class="pic">
         <div class="demo">
           <span class="demo-tag">Voorbeeld</span>
-          <ul class="kp-l">
-            <li class="on"><span class="kp-av" style="background:#171717">BK</span><div><b>Bakkerij Koster</b><small>Instagram, Facebook, Google Ads</small></div><em>3 posts klaar</em></li>
-            <li><span class="kp-av" style="background:#00755F">FS</span><div><b>FitStudio Noord</b><small>Instagram, Google Ads</small></div><em>Rapportage klaar</em></li>
-            <li><span class="kp-av" style="background:#B5562E">HV</span><div><b>Hoveniers Vos</b><small>Facebook, website</small></div><em>2 posts klaar</em></li>
-          </ul>
+          <div class="ks">
+            <span class="ks-btn"><span class="ks-av" style="background:#171717;width:22px;height:22px;border-radius:6px;font-size:10px">BK</span>Bakkerij Koster <i>▴</i></span>
+            <div class="ks-dd">
+              <div class="ks-h">Kies bedrijf</div>
+              <div class="ks-it on"><span class="ks-av" style="background:#171717">BK</span><div><b>Bakkerij Koster</b><small>Eigenaar · 3 posts klaar</small></div><em class="ck">✓</em></div>
+              <div class="ks-it"><span class="ks-av" style="background:#00755F">FS</span><div><b>FitStudio Noord</b><small>Beheerder</small></div><em>Rapportage klaar</em></div>
+              <div class="ks-it"><span class="ks-av" style="background:#B5562E">HV</span><div><b>Hoveniers Vos</b><small>Beheerder</small></div><em>2 posts klaar</em></div>
+              <div class="ks-add"><span>+</span>Bedrijf toevoegen</div>
+            </div>
+          </div>
           <div class="tip"><span class="tip-ic">Mia</span><span>Voor Bakkerij Koster staan drie posts voor volgende week klaar, in hun eigen stijl. Wil je ze bekijken?</span></div>
         </div>
       </div>
