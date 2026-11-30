@@ -1,272 +1,188 @@
 /* ============================================================
-   Demo-aanmelding op /demo/.
-   Bezoeker kiest dag + tijd en vult naam, e-mail en telefoon in, allemaal in de
-   huisstijl. Daarna laadt hetzelfde Constant Contact (SharpSpring)
-   formulier met alle drie de velden als verborgen waarde; van dat
-   formulier blijft alleen de verzendknop zichtbaar.
-
-   In Constant Contact (formulier "HQ Demo Aanmelding") moeten naam,
-   e-mail en Date HQ Demo op "Is Hidden?" staan, Autofill uit,
-   Required uit. Date HQ Demo als tekstveld, niet als keuzelijst.
+   Demo-aanmelding op /demo/ en /demo/team/.
+   1. Vrije tijden komen live uit Juups Google Agenda (Apps Script, ?action=slots).
+   2. Bij "Demo inplannen" maakt het script eerst de afspraak met Meet-link.
+   3. Pas als dat gelukt is, gaan de gegevens naar SharpSpring (native postback).
+   Instellingen per pagina via window.DEMO_CFG (zie de pagina zelf).
    ============================================================ */
 (function(){
   var CFG = {
-    account:'MzawMLE0MTGzAAA',
-    formID:'szS0NEszMzXQNTYzTNM1MTJI1bU0SkzTtUgxSEw1N001MEkxBAA',
-    domain:'app-3QNTLCGLQ4.marketingautomation.services',
-    script:'https://koi-3QNTLCGLQ4.marketingautomation.services/client/form.js?ver=2.0.1',
-    // Per veld het formulier-ID en de systeemnaam; beide worden meegestuurd.
-    velden:{
-      naam:  ['field_4560407554','firstName'],
-      email: ['field_4560409602','emailAddress'],
-      tel:   ['phoneNumber'],
-      datum: ['field_400000049720322','date_hq_webinar_400000049720322']
-    },
-    tijden:(function(){ var t=['10:00','11:00','14:00','15:00'], o={}; [1,2,3,4,5].forEach(function(d){ o[d]=t; }); return o; })(),
-    wekenVooruit:26,
-    minUren:2,
-    bedankt:'../bedankt-voor-je-interesse/'
+    script:'https://script.google.com/macros/s/AKfycbwPSvvHTNi5REFiYv8jK6qa_VX1jwRiyalIWVulOa4cApnmKLrvjYq5JTo8aK96q-HD/exec',
+    bron:'hallomia.ai/demo',
+    bedankt:'../bedankt-voor-je-interesse/',
+    native:null
   };
-  /* Een pagina kan via window.DEMO_CFG eigen instellingen meegeven (bv. /demo/team/:
-     ander formulier en geen doorsturen, maar window.DEMO_KLAAR aanroepen). */
   if(window.DEMO_CFG) Object.keys(window.DEMO_CFG).forEach(function(k){ CFG[k] = window.DEMO_CFG[k]; });
-  var laatste = null;
+
   var box = document.getElementById('demoKalender');
-  var target = document.getElementById('ssDemoForm');
   var inNaam = document.getElementById('dkNaam');
   var inMail = document.getElementById('dkMail');
   var inTel = document.getElementById('dkTel');
-  function telOk(v){ var c = v.replace(/[\s\-().]/g, ''); return /^\+?\d{9,15}$/.test(c); }
-  var nep = document.getElementById('dkNep');
-  if(!box || !target) return;
+  var knop = document.getElementById('dkNep');
+  var hint = document.getElementById('dkHint');
+  var gekozen = document.getElementById('demoGekozen');
+  if(!box || !knop) return;
+  var KNOPTEKST = knop.textContent.trim() || 'Demo inplannen';
 
-  var now = new Date(), grens = new Date(now.getTime() + CFG.wekenVooruit*7*864e5);
   var MAANDEN = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
   var DAGEN = ['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+  var perDag = {}, dagLijst = [], view = null, gekozenDag = null, gekozenSlot = null, bezig = false, status = 'laden';
 
-  function slotDate(d, t){ return new Date(d.getFullYear(), d.getMonth(), d.getDate(), +t.slice(0,2), +t.slice(3)); }
-  /* Dichte dagen/tijden uit assets/demo-agenda.js, aangevuld met de Google Sheet (onderaan) */
-  var DICHT = (window.DEMO_DICHT || []).map(function(r){ return String(r).trim(); });
-  function iso(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
-  function isDicht(d, t){
-    var dag = iso(d);
-    return DICHT.some(function(r){
-      var m = r.match(/^(\d{4}-\d{2}-\d{2})\s*t\/m\s*(\d{4}-\d{2}-\d{2})$/);
-      if(m) return dag >= m[1] && dag <= m[2];
-      if(r === dag) return true;
-      return r.replace(/\s+/, ' ') === dag + ' ' + t;
-    });
-  }
-  function tijdenOp(d){
-    return (CFG.tijden[d.getDay()] || []).filter(function(t){
-      var s = slotDate(d, t); return s.getTime() > now.getTime() + CFG.minUren*36e5 && s <= grens && !isDicht(d, t);
-    });
-  }
-  function label(d, t){ return DAGEN[d.getDay()] + ' ' + d.getDate() + ' ' + MAANDEN[d.getMonth()] + ' ' + d.getFullYear() + ', ' + t + ' uur'; }
-  function same(a, b){ return a && b && a.toDateString() === b.toDateString(); }
   function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+  function maandKey(iso){ return iso.slice(0, 7); }
+  function dagLabel(iso){ var p = iso.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]); return DAGEN[d.getDay()] + ' ' + d.getDate() + ' ' + MAANDEN[d.getMonth()]; }
+  function slotVan(s){ return (perDag[gekozenDag] || []).filter(function(x){ return x.slot === s; })[0] || null; }
+  function datumTekst(x){ return (x.dayLabel || dagLabel(x.date)) + ' ' + x.date.slice(0, 4) + ', ' + x.time + ' uur'; }
 
-  var eerste = null;
-  for(var i = 0; i < CFG.wekenVooruit*7 + 1 && !eerste; i++){
-    var d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
-    if(tijdenOp(d0).length) eerste = d0;
+  function zetHint(t){ if(!hint) return; hint.textContent = t || ''; hint.classList.toggle('show', !!t); }
+  function telSchoon(v){
+    var t = v.trim().replace(/[\s\-().]/g, '');
+    if(/^00\d/.test(t)) t = '+' + t.slice(2); else if(/^0\d/.test(t)) t = '+31' + t.slice(1);
+    return t;
   }
-  var view = eerste ? new Date(eerste.getFullYear(), eerste.getMonth(), 1) : new Date(now.getFullYear(), now.getMonth(), 1);
-  var gekozenDag = eerste, gekozenTijd = null;
+  function waarden(){
+    var naam = inNaam ? inNaam.value.trim() : '', mail = inMail ? inMail.value.trim() : '';
+    var tel = inTel ? telSchoon(inTel.value) : '';
+    var x = gekozenSlot && slotVan(gekozenSlot);
+    if(!x || !naam || !(inMail && inMail.checkValidity() && /@.+\./.test(mail)) || (inTel && !/^\+?\d{9,15}$/.test(tel))) return null;
+    return {naam:naam, email:mail, tel:tel, slot:x.slot, datum:datumTekst(x)};
+  }
+  function wat(){
+    if(!gekozenSlot) return 'Kies eerst een dag en tijd.';
+    if(inNaam && !inNaam.value.trim()) return 'Vul je voornaam in.';
+    if(inMail && !(inMail.checkValidity() && /@.+\./.test(inMail.value.trim()))) return 'Vul een geldig e-mailadres in.';
+    if(inTel && !/^\+?\d{9,15}$/.test(telSchoon(inTel.value))) return 'Vul een geldig telefoonnummer in, bijvoorbeeld 06 12345678.';
+    return '';
+  }
+  function knopStand(){ if(!bezig) knop.disabled = !waarden(); }
 
-  function render(){
-    var y = view.getFullYear(), m = view.getMonth();
-    var start = (new Date(y, m, 1).getDay() + 6) % 7;
-    var dagen = new Date(y, m + 1, 0).getDate();
-    var minView = new Date(now.getFullYear(), now.getMonth(), 1);
-    var maxView = new Date(grens.getFullYear(), grens.getMonth(), 1);
+  function melding(t){ box.innerHTML = '<p class="dk-msg" role="status">' + t + '</p>'; }
+  function render(focusSel){
+    if(status === 'laden') return melding('Vrije tijden laden…');
+    if(status === 'fout') return melding('De tijden konden niet geladen worden. Ververs de pagina of probeer het later opnieuw.');
+    if(!dagLijst.length) return melding('Er zijn op dit moment geen vrije tijden. Mail <a href="mailto:juup@yourfellow.nl">juup@yourfellow.nl</a>, dan plannen we samen een moment.');
+    var y = view.getFullYear(), m = view.getMonth(), mk = y + '-' + ('0' + (m + 1)).slice(-2);
+    var eerder = dagLijst.some(function(d){ return maandKey(d) < mk; }), later = dagLijst.some(function(d){ return maandKey(d) > mk; });
+    var start = (new Date(y, m, 1).getDay() + 6) % 7, dagen = new Date(y, m + 1, 0).getDate();
     var h = '<div class="dk-head"><b>' + MAANDEN[m] + ' ' + y + '</b><div class="dk-nav">'
-      + '<button type="button" data-nav="-1" aria-label="Vorige maand"' + (view <= minView ? ' disabled' : '') + '>&#8249;</button>'
-      + '<button type="button" data-nav="1" aria-label="Volgende maand"' + (view >= maxView ? ' disabled' : '') + '>&#8250;</button></div></div>'
-      + '<div class="dk-wd"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div><div class="dk-grid">';
+      + '<button type="button" data-nav="-1" aria-label="Vorige maand"' + (eerder ? '' : ' disabled') + '>&#8249;</button>'
+      + '<button type="button" data-nav="1" aria-label="Volgende maand"' + (later ? '' : ' disabled') + '>&#8250;</button></div></div>'
+      + '<div class="dk-wd" aria-hidden="true"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div><div class="dk-grid">';
     for(var s = 0; s < start; s++) h += '<span></span>';
     for(var n = 1; n <= dagen; n++){
-      var d = new Date(y, m, n), av = tijdenOp(d).length > 0;
-      h += av ? '<button type="button" class="dk-day av' + (same(d, gekozenDag) ? ' sel' : '') + '" data-dag="' + n + '" aria-label="' + DAGEN[d.getDay()] + ' ' + n + ' ' + MAANDEN[m] + '">' + n + '</button>'
-              : '<span class="dk-day">' + n + '</span>';
+      var iso = mk + '-' + ('0' + n).slice(-2);
+      h += perDag[iso] ? '<button type="button" class="dk-day av' + (iso === gekozenDag ? ' sel' : '') + '" data-dag="' + iso + '" aria-pressed="' + (iso === gekozenDag) + '" aria-label="' + dagLabel(iso) + '">' + n + '</button>'
+                       : '<span class="dk-day" aria-hidden="true">' + n + '</span>';
     }
     h += '</div>';
-    if(gekozenDag && gekozenDag.getMonth() === m && gekozenDag.getFullYear() === y){
-      h += '<div class="dk-times"><h4>' + cap(DAGEN[gekozenDag.getDay()]) + ' ' + gekozenDag.getDate() + ' ' + MAANDEN[gekozenDag.getMonth()] + '</h4><div class="dk-tl">';
-      tijdenOp(gekozenDag).forEach(function(t){ h += '<button type="button" class="dk-t' + (t === gekozenTijd ? ' sel' : '') + '" data-tijd="' + t + '">' + t + '</button>'; });
+    if(gekozenDag && maandKey(gekozenDag) === mk){
+      h += '<div class="dk-times"><h4>' + cap(dagLabel(gekozenDag)) + '</h4><div class="dk-tl">';
+      perDag[gekozenDag].forEach(function(x){ h += '<button type="button" class="dk-t' + (x.slot === gekozenSlot ? ' sel' : '') + '" data-slot="' + x.slot + '" aria-pressed="' + (x.slot === gekozenSlot) + '">' + x.time + '</button>'; });
       h += '</div></div>';
     }
     box.innerHTML = h;
+    if(focusSel){ var f = box.querySelector(focusSel); if(f && !f.disabled) f.focus(); }
+  }
+  function toonGekozen(){
+    if(!gekozen) return;
+    var x = gekozenSlot && slotVan(gekozenSlot);
+    gekozen.querySelector('b').textContent = x ? datumTekst(x) : '';
+    gekozen.classList.toggle('show', !!x);
   }
 
-  var geladen = '', timer = null;
-  function waarden(){
-    var naam = inNaam ? inNaam.value.trim() : '';
-    var mail = inMail ? inMail.value.trim() : '';
-    var okMail = inMail ? (inMail.checkValidity() && /@.+\./.test(mail)) : false;
-    var tel = inTel ? inTel.value.trim().replace(/[\s\-().]/g, '') : '';
-    /* Internationaal formaat (+31...), anders toont Constant Contact het als Amerikaans nummer. */
-    if(/^00\d/.test(tel)) tel = '+' + tel.slice(2);
-    else if(/^0\d/.test(tel)) tel = '+31' + tel.slice(1);
-    if(!gekozenTijd || !naam || !okMail || (inTel && !telOk(tel))) return null;
-    return laatste = {naam:naam, email:mail, tel:tel, datum:label(gekozenDag, gekozenTijd)};
+  /* Sneller: de vorige lijst (max. 15 min oud) staat er meteen, de verse lijst vervangt hem.
+     Een tijd die inmiddels vergeven is, vangt de boeking zelf af (taken). */
+  var CACHE = 'hm-demo-slots';
+  function uitCache(){ try { var c = JSON.parse(localStorage.getItem(CACHE) || 'null'); if(c && Date.now() - c.t < 9e5 && Array.isArray(c.slots)) return c.slots; } catch(e){} return null; }
+  function nuLater(s){ var nu = new Date(), z = nu.getFullYear() + '-' + ('0' + (nu.getMonth() + 1)).slice(-2) + '-' + ('0' + nu.getDate()).slice(-2) + 'T' + ('0' + nu.getHours()).slice(-2) + ':' + ('0' + nu.getMinutes()).slice(-2); return s.filter(function(x){ return x && x.slot > z; }); }
+  function laadTijden(vers){
+    var c = !vers && uitCache();
+    if(c){ verwerk({ok:true, slots:nuLater(c)}); } else { status = 'laden'; render(); }
+    (!vers && window.__hmSlots ? window.__hmSlots : fetch(CFG.script + '?action=slots&t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.json(); }))
+      .then(function(j){
+        if(!j || !j.ok || !Array.isArray(j.slots)) throw new Error('slots');
+        try { localStorage.setItem(CACHE, JSON.stringify({t:Date.now(), slots:j.slots})); } catch(e){}
+        verwerk(j);
+      })
+      .catch(function(){ if(!c){ status = 'fout'; render(); } });
+    window.__hmSlots = null;
   }
-  /* Het Constant Contact formulier laadt direct bij het openen van de pagina en blijft
-     staan: je ziet altijd hun knop. Zolang niet alles is ingevuld ligt er een
-     onzichtbare laag over die klikken opvangt en aanwijst wat nog mist. */
-  var zelfGezet = false, bekeken = null;
-  function hiddenVan(w){
-    var h = {};
-    Object.keys(CFG.velden).forEach(function(k){ CFG.velden[k].forEach(function(id){ h[id] = w ? w[k] : ''; }); });
-    return h;
-  }
-  function zetKlaar(aan){ var k = target.parentNode; if(k) k.classList.toggle('klaar', !!aan); }
-  function startFormulier(){
-    if(CFG.native) return;
-    window.ss_form = {account:CFG.account, formID:CFG.formID, width:'100%', domain:CFG.domain, target_id:'ssDemoForm', hidden:hiddenVan(null)};
-    var sc = document.createElement('script');
-    sc.src = CFG.script;
-    document.body.appendChild(sc);
-  }
-  function laadFormulier(){
-    if(CFG.native) return;
-    var w = waarden();
-    if(!w){ zetKlaar(false); return; }
-    var sleutel = w.naam + '|' + w.email + '|' + w.tel + '|' + w.datum;
-    var fr = target.querySelector('iframe');
-    if(!fr){ setTimeout(laadFormulier, 300); return; }
-    if(sleutel !== geladen){
-      geladen = sleutel;
-      // Zelf opbouwen met %20: URLSearchParams maakt van spaties een "+", en
-      // Constant Contact zet die "+" letterlijk in de bevestigingsmail.
-      var h = hiddenVan(w), basis = fr.src.split('#')[0], q = basis.indexOf('?');
-      var pad = q < 0 ? basis : basis.slice(0, q), rest = q < 0 ? [] : basis.slice(q + 1).split('&').filter(Boolean);
-      rest = rest.filter(function(kv){ return !h.hasOwnProperty(decodeURIComponent(kv.split('=')[0])); }).map(function(kv){ return kv.replace(/\+/g, '%20'); });
-      Object.keys(h).forEach(function(k){ rest.push(encodeURIComponent(k) + '=' + encodeURIComponent(h[k])); });
-      zelfGezet = true; klik = 0; fr.src = pad + '?' + rest.join('&');
-      try { sessionStorage.setItem('hm-demo-moment', w.datum); } catch(e){}
-    }
-    zetKlaar(true);
-  }
-  /* Na verzenden laadt het iframe opnieuw zonder dat wij de URL veranderden:
-     dan sturen we de hele pagina door naar de bedankpagina. */
-  /* Doorsturen na verzenden. We zien een klik in het (cross-origin) iframe doordat
-     de pagina focus verliest aan dat iframe. Laadt het iframe daarna opnieuw of
-     verandert het van hoogte (bedankt-melding), dan gaat de hele pagina door. */
-  var klik = 0, weg = false;
-  function naarBedankt(reden){
-    if(weg) return; weg = true;
-    try { console.info('[demo] doorsturen:', reden); } catch(e){}
-    if(!CFG.bedankt && typeof window.DEMO_KLAAR === 'function'){ window.DEMO_KLAAR(laatste); return; }
-    window.location.href = CFG.bedankt;
-  }
-  window.addEventListener('blur', function(){
-    setTimeout(function(){
-      var fr = target.querySelector('iframe');
-      if(fr && document.activeElement === fr && target.parentNode.classList.contains('klaar')){
-        klik = Date.now();
-        /* Vangnet: laat de knop geen herlaad- of hoogtesignaal zien, dan na X ms toch door. */
-        if(CFG.naKlikMs) setTimeout(function(){ naarBedankt('na klik'); }, CFG.naKlikMs);
+  function verwerk(j){
+    {
+      {
+        perDag = {};
+        j.slots.forEach(function(x){ if(x && x.slot && x.date && x.time) (perDag[x.date] = perDag[x.date] || []).push(x); });
+        dagLijst = Object.keys(perDag).sort();
+        dagLijst.forEach(function(d){ perDag[d].sort(function(a, b){ return a.time < b.time ? -1 : 1; }); });
+        if(gekozenSlot && !(perDag[gekozenDag] || []).some(function(x){ return x.slot === gekozenSlot; })) gekozenSlot = null;
+        if(!gekozenDag || !perDag[gekozenDag]) gekozenDag = dagLijst[0] || null;
+        if(gekozenDag){ var p = gekozenDag.split('-'); view = new Date(+p[0], +p[1] - 1, 1); }
+        var f = document.activeElement && box.contains(document.activeElement) ? document.activeElement : null;
+        var sel = f ? (f.dataset.slot ? '[data-slot="' + f.dataset.slot + '"]' : f.dataset.dag ? '[data-dag="' + f.dataset.dag + '"]' : f.dataset.nav ? '[data-nav="' + f.dataset.nav + '"]' : null) : null;
+        status = 'ok'; render(sel); toonGekozen(); knopStand();
       }
-    }, 0);
-  });
-  function volg(fr){
-    if(fr === bekeken) return; bekeken = fr;
-    fr.addEventListener('load', function(){
-      if(zelfGezet){ zelfGezet = false; return; }
-      if(klik) naarBedankt('iframe herladen');
-    });
-    var h0 = 0;
-    if(window.ResizeObserver) new ResizeObserver(function(){
-      var h = fr.getBoundingClientRect().height;
-      if(klik && h0 && Math.abs(h - h0) > 4 && Date.now() - klik < 20000) naarBedankt('hoogte veranderd');
-      if(!klik) h0 = h;
-    }).observe(fr);
+    }
   }
-  new MutationObserver(function(){ var fr = target.querySelector('iframe'); if(fr) volg(fr); }).observe(target, {childList:true, subtree:true});
-  /* Native form: zelf versturen naar de SharpSpring-postback, zonder iframe en zonder
-     cookies (credentials omit). Zo koppelt SharpSpring elke inzending aan het
-     e-mailadres en niet aan de browser. */
-  var bezig = false;
-  function verstuurNative(w){
-    if(bezig) return; bezig = true;
-    if(nep) nep.disabled = true;
-    var n = CFG.native, p = [];
+
+  /* SharpSpring native postback: zelfde velden als altijd, zonder iframe. */
+  function naarSharpSpring(w){
+    var n = CFG.native;
+    if(!n || !n.endpoint){ try { console.warn('[demo] geen SharpSpring-endpoint ingesteld, aanmelding niet doorgestuurd'); } catch(e){} return Promise.resolve(); }
+    var p = [];
     Object.keys(n.velden).forEach(function(k){ p.push(encodeURIComponent(n.velden[k]) + '=' + encodeURIComponent(w[k])); });
     Object.keys(n.extra || {}).forEach(function(k){ p.push(encodeURIComponent(k) + '=' + encodeURIComponent(n.extra[k] === '__DATUM__' ? w.datum : n.extra[k])); });
-    p.push('callback=hqTeam' + Date.now());
-    var url = n.baseURI + n.endpoint + '/jsonp/?' + p.join('&');
-    fetch(url, {method:'GET', mode:'no-cors', credentials:'omit', cache:'no-store'}).then(function(){
-      if(typeof window.DEMO_KLAAR === 'function') window.DEMO_KLAAR(w);
-    }).catch(function(){
-      bezig = false; if(nep) nep.disabled = false;
-      var hint = document.getElementById('dkHint');
-      if(hint){ hint.textContent = 'Versturen lukte niet. Check je internet en probeer het opnieuw.'; hint.classList.add('show'); }
-    });
+    /* Koppelt de aanmelding aan de bezoeker, net als noform.js: de SharpSpring-trackingcookie meesturen. */
+    var tk = (document.cookie.match(/(?:^|;\s*)__ss_tk=([^;]*)/) || [])[1];
+    if(tk) p.push('trackingid__sb=' + encodeURIComponent(decodeURIComponent(tk)));
+    p.push('callback=hqDemo' + Date.now());
+    return fetch(n.baseURI + n.endpoint + '/jsonp/?' + p.join('&'), {method:'GET', mode:'no-cors', credentials:'omit', cache:'no-store'}).catch(function(){});
   }
-  if(nep) nep.addEventListener('click', function(){
-    if(CFG.native){ var w = waarden(); if(w){ verstuurNative(w); return; } }
-    var geenNaam = inNaam && !inNaam.value.trim();
-    var mailFout = inMail && !(inMail.checkValidity() && /@.+\./.test(inMail.value.trim()));
-    var mist = !gekozenTijd ? box.querySelector('.dk-t, .dk-day.av') : geenNaam ? inNaam : mailFout ? inMail : inTel;
-    var hint = document.getElementById('dkHint');
-    if(hint){ hint.textContent = !gekozenTijd ? 'Kies eerst een dag en tijd.' : geenNaam ? 'Vul je voornaam in.' : mailFout ? 'Vul een geldig e-mailadres in.' : 'Vul een geldig telefoonnummer in, bijvoorbeeld 06 12345678.'; hint.classList.add('show'); }
-    if(mist && mist.focus) mist.focus();
+  function klaar(w, label){
+    try { sessionStorage.setItem('hm-demo-moment', label || w.datum); } catch(e){}
+    if(!CFG.bedankt && typeof window.DEMO_KLAAR === 'function'){ window.DEMO_KLAAR(w, label); return; }
+    window.location.href = CFG.bedankt;
+  }
+  function opnieuw(t){ bezig = false; knop.textContent = KNOPTEKST; zetHint(t); knopStand(); }
+
+  knop.addEventListener('click', function(){
+    if(bezig) return;
+    var w = waarden(); if(!w){ zetHint(wat()); return; }
+    bezig = true; knop.disabled = true; knop.textContent = 'Bezig met inplannen…'; zetHint('');
+    fetch(CFG.script, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({slot:w.slot, firstName:w.naam, email:w.email, phone:w.tel, source:CFG.bron})})
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if(j && j.ok){
+          /* Wacht tot SharpSpring de aanmelding heeft (minimaal 1,5 s, maximaal 8 s), anders breekt het doorsturen hem af. */
+          var min = new Promise(function(r){ setTimeout(r, 1500); }), max = new Promise(function(r){ setTimeout(r, 8000); });
+          Promise.race([Promise.all([naarSharpSpring(w), min]), max]).then(function(){ klaar(w, j.label); });
+          return;
+        }
+        opnieuw((j && j.error) || 'Inplannen is niet gelukt. Probeer het opnieuw.');
+        if(j && j.taken){ gekozenSlot = null; toonGekozen(); try { localStorage.removeItem(CACHE); } catch(e){} laadTijden(true); }
+      })
+      .catch(function(){ opnieuw('Inplannen is niet gelukt. Probeer het opnieuw.'); });
   });
-  function later(){ var hint = document.getElementById('dkHint'); if(hint) hint.classList.remove('show'); clearTimeout(timer); timer = setTimeout(laadFormulier, 450); }
 
   box.addEventListener('click', function(e){
-    var b = e.target.closest('button'); if(!b) return;
-    if(b.dataset.nav){ view = new Date(view.getFullYear(), view.getMonth() + (+b.dataset.nav), 1); render(); return; }
-    if(b.dataset.dag){ gekozenDag = new Date(view.getFullYear(), view.getMonth(), +b.dataset.dag); gekozenTijd = null; render(); laadFormulier(); return; }
-    if(b.dataset.tijd){
-      gekozenTijd = b.dataset.tijd; render();
-      var c = document.getElementById('demoGekozen');
-      if(c){ c.querySelector('b').textContent = label(gekozenDag, gekozenTijd); c.classList.add('show'); }
-      laadFormulier();
+    var b = e.target.closest('button'); if(!b || b.disabled) return;
+    if(b.dataset.nav){
+      var d = +b.dataset.nav; view = new Date(view.getFullYear(), view.getMonth() + d, 1);
+      var mk = view.getFullYear() + '-' + ('0' + (view.getMonth() + 1)).slice(-2);
+      if(!dagLijst.some(function(x){ return maandKey(x) === mk; })){
+        var volgende = d > 0 ? dagLijst.filter(function(x){ return maandKey(x) > mk; })[0] : dagLijst.filter(function(x){ return maandKey(x) < mk; }).pop();
+        if(volgende){ var p = volgende.split('-'); view = new Date(+p[0], +p[1] - 1, 1); }
+      }
+      render('[data-nav="' + d + '"]'); return;
+    }
+    if(b.dataset.dag){ gekozenDag = b.dataset.dag; gekozenSlot = null; render('[data-dag="' + gekozenDag + '"]'); toonGekozen(); knopStand(); return; }
+    if(b.dataset.slot){
+      gekozenSlot = b.dataset.slot; render('[data-slot="' + gekozenSlot + '"]'); toonGekozen(); zetHint(''); knopStand();
       if(inNaam && !inNaam.value) inNaam.focus();
     }
   });
-  [inNaam, inMail, inTel].forEach(function(el){ if(el){ el.addEventListener('input', later); el.addEventListener('blur', laadFormulier); } });
-  render();
-  startFormulier();
+  [inNaam, inMail, inTel].forEach(function(el){ if(el) el.addEventListener('input', function(){ zetHint(''); knopStand(); }); });
 
-  /* Google Sheet (live): kolom A = datum, B = tijd (leeg = hele dag), C = t/m-datum (optioneel). */
-  function naarIso(s){
-    s = String(s || '').trim(); var m;
-    if((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);
-    if((m = s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/))) return m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2);
-    return null;
-  }
-  function naarTijd(s){ var m = String(s || '').match(/(\d{1,2})[:.](\d{2})/); return m ? ('0' + m[1]).slice(-2) + ':' + m[2] : ''; }
-  function csvRijen(txt){
-    return txt.split(/\r?\n/).map(function(r){
-      var cel = [], cur = '', q = false;
-      for(var i = 0; i < r.length; i++){ var c = r[i];
-        if(c === '"'){ if(q && r[i+1] === '"'){ cur += '"'; i++; } else q = !q; }
-        else if(c === ',' && !q){ cel.push(cur); cur = ''; } else cur += c; }
-      cel.push(cur); return cel;
-    });
-  }
-  if(window.DEMO_SHEET_CSV && window.fetch){
-    var url = window.DEMO_SHEET_CSV + (window.DEMO_SHEET_CSV.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now();
-    fetch(url, {cache:'no-store'}).then(function(r){ return r.ok ? r.text() : ''; }).then(function(txt){
-      if(!txt) return;
-      csvRijen(txt).forEach(function(c){
-        var van = naarIso(c[0]); if(!van) return;
-        var tot = naarIso(c[2]), tijd = naarTijd(c[1]);
-        DICHT.push(tot ? van + ' t/m ' + tot : (tijd ? van + ' ' + tijd : van));
-      });
-      if(gekozenDag && gekozenTijd && isDicht(gekozenDag, gekozenTijd)) gekozenTijd = null;
-      if(!gekozenDag || !tijdenOp(gekozenDag).length){
-        gekozenDag = null;
-        for(var i = 0; i < CFG.wekenVooruit*7 + 1 && !gekozenDag; i++){
-          var d1 = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
-          if(tijdenOp(d1).length) gekozenDag = d1;
-        }
-        if(gekozenDag) view = new Date(gekozenDag.getFullYear(), gekozenDag.getMonth(), 1);
-      }
-      render();
-    }).catch(function(){});
-  }
+  knop.disabled = true;
+  laadTijden();
 })();

@@ -2,6 +2,10 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<script>/* Vrije tijden al ophalen terwijl de pagina laadt */window.__hmSlots=fetch('https://script.google.com/macros/s/AKfycbwPSvvHTNi5REFiYv8jK6qa_VX1jwRiyalIWVulOa4cApnmKLrvjYq5JTo8aK96q-HD/exec?action=slots&t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()});window.__hmSlots.catch(function(){});</script>
+
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png">
 <link rel="apple-touch-icon" sizes="512x512" href="../assets/favicon-512.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,19 +14,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
 <link rel="stylesheet" href="../assets/site.css">
-<meta name="description" content="Kijk live mee met Mia in een gratis demo van 20 minuten. Elke werkdag om 10:00, 11:00, 14:00 of 15:00 uur. Kies je moment en meld je aan.">
+<meta name="description" content="Kijk live mee met Mia in een gratis demo van 30 minuten. Kies een moment dat jou uitkomt en plan het direct in.">
 <link rel="canonical" href="https://hallomia.ai/demo/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hallo Mia">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:title" content="Live demo: kijk live mee met Mia">
-<meta property="og:description" content="Gratis live demo van 20 minuten. Elke werkdag, op vier momenten. Kies je moment en meld je aan.">
+<meta property="og:description" content="Gratis live demo van 30 minuten. Kies een moment dat jou uitkomt en plan het direct in.">
 <meta property="og:url" content="https://hallomia.ai/demo/">
 <meta property="og:image" content="https://hallomia.ai/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Live demo: kijk live mee met Mia">
-<meta name="twitter:description" content="Gratis live demo van 20 minuten. Elke werkdag, op vier momenten. Kies je moment en meld je aan.">
+<meta name="twitter:description" content="Gratis live demo van 30 minuten. Kies een moment dat jou uitkomt en plan het direct in.">
 <meta name="twitter:image" content="https://hallomia.ai/assets/og-image.png">
 <style>
 /* ====== demo · split layout ====== */
@@ -100,12 +104,11 @@
 .dk-velden{margin-top:4px}
 .dk-velden input{min-width:0;width:auto;flex:1 1 0}
 @media(max-width:520px){.dk-velden input{flex:none;width:100%}.dk-tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.dk-t{padding:13px 10px;text-align:center}.dk{padding:16px 12px 14px}.dk-day{max-height:40px}}
-.dk-nep{width:100%;justify-content:center;font-size:15.5px}
+.dk-nep{width:100%;justify-content:center;font-size:16px;padding:16px 24px;border-radius:20px}
 .dk-nep:disabled{opacity:.45;cursor:not-allowed}
-.dk-knop{position:relative;min-height:52px}
-#ssDemoForm iframe{display:block;width:100% !important;min-height:52px;border:0}
-.dk-knop .dk-nep{position:absolute;inset:0;z-index:2;width:100%;height:100%;padding:0;margin:0;border:0;background:transparent;opacity:0;cursor:pointer}
-.dk-knop.klaar .dk-nep{display:none}
+.dk-msg{margin:0;padding:6px 2px;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+.dk-msg a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;text-decoration-thickness:2px}
+.dk-day.av:focus-visible,.dk-t:focus-visible,.dk-nav button:focus-visible,.dk-nep:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .dk-hint{display:none;margin:-2px 0 0;font-size:13.5px;font-weight:600;color:#B4381F}
 .dk-hint.show{display:block}
 .dk-velden input:-webkit-autofill,.dk-velden input:-webkit-autofill:hover,.dk-velden input:-webkit-autofill:focus{-webkit-text-fill-color:var(--ink);-webkit-box-shadow:0 0 0 40px var(--surface) inset;transition:background-color 9999s}
@@ -147,7 +150,7 @@
     <div class="eb-body"><div class="eb-inner">
       <span class="eb-eyebrow">Live demo</span>
       <h1>Plan een demo <em>met Juup.</em></h1>
-      <p class="eb-lead">In ongeveer 20 minuten laten we je zien hoe Mia met je meekijkt en voorstellen voor je klaarzet. Stel gerust al je vragen. <b>Elke werkdag om 10:00, 11:00, 14:00 of 15:00 uur.</b> Kies hieronder een dag en tijd en vul je naam, e-mail en telefoonnummer in.</p>
+      <p class="eb-lead">In ongeveer 30 minuten laten we je zien hoe Mia met je meekijkt en voorstellen voor je klaarzet. Stel gerust al je vragen. <b>Kies een moment dat jou uitkomt.</b> Kies hieronder een dag en tijd en vul je naam, e-mail en telefoonnummer in.</p>
       <p class="eb-proof"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span><b>50+ ondernemers</b> werken al met YourFellow HQ</span></p>
 
       <div class="eb-form" id="wbForm">
@@ -155,9 +158,9 @@
         <p class="dk-chosen" id="demoGekozen">Je gekozen moment: <b></b></p>
         <div class="eb-row dk-velden"><input id="dkNaam" type="text" placeholder="Voornaam" autocomplete="given-name" aria-label="Voornaam"><input id="dkMail" type="email" placeholder="E-mailadres" autocomplete="email" aria-label="E-mailadres"></div>
         <div class="eb-row dk-velden"><input id="dkTel" type="tel" placeholder="Telefoonnummer" autocomplete="tel" inputmode="tel" aria-label="Telefoonnummer"></div>
-        <div class="dk-knop"><div id="ssDemoForm"></div><button type="button" class="dk-nep" id="dkNep" aria-label="Bevestig je demo"></button></div>
+        <div class="dk-knop"><button type="button" class="btn acc dk-nep" id="dkNep" disabled>Demo inplannen</button></div>
         <p class="dk-hint" id="dkHint" role="alert"></p>
-        <p class="eb-fine">Je krijgt de deelnamelink per mail.</p>
+        <p class="eb-fine">Je krijgt een agenda-uitnodiging met de link voor de demo.</p>
         <p class="eb-alt">Komen deze dagen je niet uit? <a href="mailto:juup@yourfellow.nl?subject=Demo%20YourFellow%20HQ&amp;body=Hoi%20Juup%2C%0A%0AIk%20wil%20graag%20een%20demo.%20Mij%20komt%20het%20uit%20op%3A%20">Mail Juup</a> met een dag en tijdstip dat jou wél uitkomt.</p>
       </div>
       <div style="margin-top:28px;"><figure class="rv" style="margin:0"><blockquote>“Sinds ik met HQ werk zijn mijn socials eindelijk gevuld. Prettige intake met Juup gehad en direct gestart. Werkt makkelijk.”</blockquote><figcaption class="who"><span><b>Paul Rombouts</b><small>Eigenaar Bracefox.nl</small></span><span class="st" aria-label="5 sterren">★★★★★</span></figcaption></figure></div>
@@ -169,7 +172,12 @@
 
 <div id="site-foot"></div>
 <script src="../assets/site-hm.js"></script>
-<script src="../assets/demo-agenda.js"></script>
-<script src="../assets/demo-kalender.js?v=32a"></script>
+<script>window.DEMO_CFG={bron:'hallomia.ai/demo',native:{
+  baseURI:'https://app-3QNTLCGLQ4.marketingautomation.services/webforms/receivePostback/MzawMLE0MTGzAAA/',
+  endpoint:'b048d6d6-97ce-478e-9df1-f504098dcf11',
+  velden:{naam:'firstName', email:'emailAddress', tel:'phoneNumber', datum:'datumHqDemo'},
+  extra:{date_hq_webinar_400000049720322:'__DATUM__'}
+}};</script>
+<script src="../assets/demo-kalender.js?v=43"></script>
 </body>
 </html>

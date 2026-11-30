@@ -2,6 +2,10 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<script>/* Vrije tijden al ophalen terwijl de pagina laadt */window.__hmSlots=fetch('https://script.google.com/macros/s/AKfycbwPSvvHTNi5REFiYv8jK6qa_VX1jwRiyalIWVulOa4cApnmKLrvjYq5JTo8aK96q-HD/exec?action=slots&t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()});window.__hmSlots.catch(function(){});</script>
+
 <link rel="icon" type="image/png" sizes="192x192" href="../../assets/favicon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Demo inplannen voor een klant | YourFellow HQ team</title>
@@ -47,9 +51,11 @@ a{color:var(--ink);text-decoration-color:var(--accent)}a:hover{color:var(--accen
 .dk-chosen.show{display:block}
 .dk-chosen b{color:var(--ink);font-weight:600}
 .dk-knop{position:relative}
-#ssDemoForm{display:none}
-.dk-nep{width:100%;justify-content:center;font-size:16px;padding:16px 24px}
-.dk-nep:disabled{opacity:.6;cursor:wait}
+.dk-nep{width:100%;justify-content:center;font-size:16px;padding:16px 24px;border-radius:20px}
+.dk-nep:disabled{opacity:.45;cursor:not-allowed}
+.dk-msg{margin:0;padding:6px 2px;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+.dk-msg a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;text-decoration-thickness:2px}
+.dk-day.av:focus-visible,.dk-t:focus-visible,.dk-nav button:focus-visible,.dk-nep:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .dk-hint{display:none;margin:0;font-size:13.5px;font-weight:600;color:#B4381F}
 .dk-hint.show{display:block}
 .tm-fine{font-size:13px;color:var(--ink-soft);line-height:1.5;margin:0}
@@ -74,7 +80,7 @@ a{color:var(--ink);text-decoration-color:var(--accent)}a:hover{color:var(--accen
 <p class="tm-stap">2. Gegevens van de klant</p>
 <div class="eb-row"><input id="dkNaam" type="text" placeholder="Voornaam klant" autocomplete="off" aria-label="Voornaam klant"><input id="dkMail" type="email" placeholder="E-mailadres klant" autocomplete="off" aria-label="E-mailadres klant"></div>
 <div class="eb-row"><input id="dkTel" type="tel" placeholder="Telefoonnummer klant" autocomplete="off" inputmode="tel" aria-label="Telefoonnummer klant"></div>
-<div class="dk-knop"><div id="ssDemoForm"></div><button type="button" class="btn acc dk-nep" id="dkNep">Demo inplannen</button></div>
+<div class="dk-knop"><button type="button" class="btn acc dk-nep" id="dkNep" disabled>Demo inplannen</button></div>
 <p class="dk-hint" id="dkHint" role="alert"></p>
 <p class="tm-fine">Vul hier nooit je eigen naam, e-mailadres of telefoonnummer in. Gebruik altijd die van de klant.</p>
 </div>
@@ -85,20 +91,19 @@ a{color:var(--ink);text-decoration-color:var(--accent)}a:hover{color:var(--accen
 </div>
 </div></main>
 <script>
-window.DEMO_CFG = {bedankt:null, native:{
+window.DEMO_CFG = {bedankt:null, bron:'hallomia.ai/demo/team', native:{
   baseURI:'https://app-3QNTLCGLQ4.marketingautomation.services/webforms/receivePostback/MzawMLE0MTGzAAA/',
   endpoint:'495afad7-af69-451e-9491-26d77bcf7491',
   velden:{naam:'firstName', email:'emailAddress', tel:'phoneNumber', datum:'datumHqDemo'},
   extra:{bron:'SYK', date_hq_webinar_400000049720322:'__DATUM__'}
 }};
-window.DEMO_KLAAR = function(w){
+window.DEMO_KLAAR = function(w, label){
   document.getElementById('tmForm').classList.add('verborgen');
-  document.getElementById('tmDoneTxt').innerHTML = w ? '<b>' + w.naam.replace(/</g,'&lt;') + '</b> (' + w.email.replace(/</g,'&lt;') + ') staat ingepland op <b>' + w.datum + '</b>. De bevestiging is onderweg.' : 'De bevestiging is onderweg naar de klant.';
+  document.getElementById('tmDoneTxt').innerHTML = w ? '<b>' + w.naam.replace(/</g,'&lt;') + '</b> (' + w.email.replace(/</g,'&lt;') + ') staat ingepland op <b>' + (label || w.datum) + '</b>. De klant krijgt een agenda-uitnodiging met de link voor de demo.' : 'De klant krijgt een agenda-uitnodiging met de link voor de demo.';
   document.getElementById('tmDone').classList.add('show');
 };
 document.getElementById('tmNog').addEventListener('click', function(){ location.reload(); });
 </script>
-<script src="../../assets/demo-agenda.js"></script>
-<script src="../../assets/demo-kalender.js?v=32a"></script>
+<script src="../../assets/demo-kalender.js?v=43"></script>
 </body>
 </html>
