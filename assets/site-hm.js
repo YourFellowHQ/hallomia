@@ -242,6 +242,7 @@
     +       '<a href="'+R+'wat-doet-het/google-ads/">Google Ads</a>'
     +       '<a href="'+R+'mia/">Mia</a>'
     +       '<a href="'+R+'voor-wie/">Voor wie</a>'
+    +       '<a href="'+R+'cases/bracefox/">Klantverhaal</a>'
     +     '</div>'
     +     '<div class="col"><h5>Hulp</h5>'
     +       '<a href="'+R+'prijzen/">Prijzen</a>'
