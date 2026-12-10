@@ -197,7 +197,10 @@
     {id:'over',    slug:'over-ons',     label:'Over ons'}
   ];
 
+  (function(){var s=document.createElement('style');s.id='hm-award-css';s.textContent='.hm-award{display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(90deg,#2C1A5E 0%,#731F5D 33%,#A52D5C 50%,#EC445B 72%,#FD585F 100%);color:#fff;font-size:14.5px;font-weight:400;line-height:1.35;padding:10px 16px;text-align:center;text-decoration:none}.hm-award b{font-weight:700;margin-right:10px}.hm-award i{flex:none;width:22px;height:22px;border-radius:50%;background:#fff;color:#C73A5E;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700}@media(max-width:700px){.hm-award{font-size:12.5px;padding:8px 12px;gap:8px}.hm-award b{display:block;margin-right:0}}';document.head.appendChild(s);})();
+
   var navHTML = ''
+    + '<a class="hm-award" href="' + R + '#gebouwd-door"><span><b>Beste AI Marketing Bureau van Nederland</b>Winnaar Dutch Search Awards 2026</span><i aria-hidden="true">↗</i></a>'
     + '<header class="topbar"><div class="wrap-wide topbar-in">'
     +   BRAND_HEADER
     +   '<nav class="nav-links" id="navLinks">'
