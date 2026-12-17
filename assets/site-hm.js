@@ -92,6 +92,11 @@
         try { sessionStorage.setItem('hm-demo-lead-fb','1'); } catch(e){}
         fbq('track','Lead',{content_name:'demo'});
       }
+      // Inhaakkalender aangevraagd: telt alleen na het invullen van het formulier, één keer per sessie.
+      if(/\/blog\/inhaakkalender-2027\/bedankt\//.test(location.pathname) && sessionStorage.getItem('hm-ik-lead') === '1'){
+        try { sessionStorage.setItem('hm-ik-lead','geteld'); } catch(e){}
+        fbq('track','Lead',{content_name:'inhaakkalender-2027'});
+      }
       // Wie de prijzen bekeek is een warme retargeting-groep.
       if(/\/prijzen\//.test(location.pathname)) fbq('track','ViewContent',{content_name:'Prijzen'});
       if(window.gtag) gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});
@@ -191,9 +196,9 @@
     {id:'wat',     slug:'wat-doet-het', label:'Wat doet het'},
     {id:'mia',     slug:'mia',          label:'Mia'},
     {id:'voor',    slug:'voor-wie',     label:'Voor wie'},
+    {id:'case',    slug:'cases',        label:'Klantverhalen'},
     {id:'prijzen', slug:'prijzen',      label:'Prijzen'},
     {id:'blog',    slug:'blog',         label:'Blogs'},
-    {id:'vragen',  slug:'vragen',       label:'Vragen'},
     {id:'over',    slug:'over-ons',     label:'Over ons'}
   ];
 
@@ -245,7 +250,7 @@
     +       '<a href="'+R+'wat-doet-het/google-ads/">Google Ads</a>'
     +       '<a href="'+R+'mia/">Mia</a>'
     +       '<a href="'+R+'voor-wie/">Voor wie</a>'
-    +       '<a href="'+R+'cases/bracefox/">Klantverhaal</a>'
+    +       '<a href="'+R+'cases/">Klantverhalen</a>'
     +     '</div>'
     +     '<div class="col"><h5>Hulp</h5>'
     +       '<a href="'+R+'prijzen/">Prijzen</a>'
@@ -443,4 +448,34 @@
   document.addEventListener('focusin',function(e){var t=e.target.closest&&e.target.closest('.wt');if(t)fit(t);});
   document.addEventListener('click',function(e){var w=e.target.closest&&e.target.closest('.wt-w');if(w){e.preventDefault();var t=w.parentNode,o=!t.classList.contains('open');closeAll(t);t.classList.toggle('open',o);w.setAttribute('aria-expanded',String(o));if(o)fit(t);return;}if(!(e.target.closest&&e.target.closest('.wt-bub')))closeAll(null);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll(null);});
+})();
+
+/* blogartikel: brede opzet met inhoudsopgave rechts */
+(function(){
+  var art=document.querySelector('article.article'), prose=art&&art.querySelector('.prose');
+  if(!prose||art.querySelector('.article-body')) return;
+  var hs=[].slice.call(prose.querySelectorAll('h2'));
+  if(hs.length<3) return;
+  var used={};
+  hs.forEach(function(h){
+    if(!h.id){
+      var id=h.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'deel';
+      while(used[id]||document.getElementById(id)) id+='-2';
+      h.id=id;
+    }
+    used[h.id]=1;
+  });
+  var body=document.createElement('div'); body.className='article-body';
+  prose.parentNode.insertBefore(body,prose); body.appendChild(prose);
+  var side=document.createElement('aside'); side.className='article-side';
+  var toc=document.createElement('nav'); toc.className='article-toc'; toc.setAttribute('aria-label','In dit artikel');
+  var th=document.createElement('div'); th.className='th'; th.textContent='In dit artikel'; toc.appendChild(th);
+  var links=hs.map(function(h){var a=document.createElement('a'); a.href='#'+h.id; a.textContent=h.textContent; toc.appendChild(a); return a;});
+  var cta=document.createElement('div'); cta.className='article-sidecta';
+  cta.innerHTML='<b>Laat Mia het werk doen</b><p>Mia zet je posts en teksten klaar, jij keurt goed. De eerste 14 dagen zijn gratis.</p><a class="btn acc" href="https://app.yourfellow.nl/?bron=site-blog-zijkant">Probeer 14 dagen gratis</a>';
+  side.appendChild(toc); side.appendChild(cta); body.appendChild(side);
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-90px 0px -65% 0px'});
+    hs.forEach(function(h){io.observe(h);});
+  }
 })();

@@ -1,0 +1,928 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Hallo Mia//Inhaakkalender 2027//NL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Inhaakkalender 2027
+X-WR-TIMEZONE:Europe/Amsterdam
+BEGIN:VEVENT
+UID:inhaak2027-00@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Hele maand januari: Goede voornemens en Dry January
+DESCRIPTION:Hele maand. Hele maand. Uit de inhaakkalender 2027 van Hallo 
+ Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Hele maand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-01@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Nieuwjaarsdag
+DESCRIPTION:Vrijdag 1 januari. Feestdag. Uit de inhaakkalender 2027 van H
+ allo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Feestdag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-02@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Driekoningen
+DESCRIPTION:Woensdag 6 januari. Feestdag. Uit de inhaakkalender 2027 van 
+ Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Feestdag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-03@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Blue Monday
+DESCRIPTION:Maandag 18 januari. Themadag. Uit de inhaakkalender 2027 van 
+ Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-04@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Nationale Knuffeldag
+DESCRIPTION:Donderdag 21 januari. Themadag. Uit de inhaakkalender 2027 va
+ n Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-05@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Chinees Nieuwjaar\, het jaar van de Geit
+DESCRIPTION:Zaterdag 6 februari. Feestdag. Uit de inhaakkalender 2027 van
+  Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Feestdag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-06@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270210
+SUMMARY:Carnaval
+DESCRIPTION:Zondag 7 tot en met dinsdag 9 februari. Feestdag. Uit de inha
+ akkalender 2027 van Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2
+ 027/
+CATEGORIES:Feestdag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-07@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270209
+SUMMARY:Begin van de ramadan (datum onder voorbehoud)
+DESCRIPTION:Rond maandag 8 februari. Feestdag. Uit de inhaakkalender 2027
+  van Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Feestdag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-08@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270209
+DTEND;VALUE=DATE:20270210
+SUMMARY:Wereldpizzadag
+DESCRIPTION:Dinsdag 9 februari. Themadag. Uit de inhaakkalender 2027 van 
+ Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-09@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270301
+SUMMARY:Voorjaarsvakantie (verschilt per regio)
+DESCRIPTION:13 tot en met 28 februari. Vakantie. Uit de inhaakkalender 20
+ 27 van Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Vakantie
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-10@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:Valentijnsdag
+DESCRIPTION:Zondag 14 februari. Commercieel. Uit de inhaakkalender 2027 v
+ an Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Commercieel
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-11@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Begin van de meteorologische lente en Nationale Complimentendag
+DESCRIPTION:Maandag 1 maart. Themadag. Uit de inhaakkalender 2027 van Hal
+ lo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-12@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:Internationale Vrouwendag
+DESCRIPTION:Maandag 8 maart. Themadag. Uit de inhaakkalender 2027 van Hal
+ lo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-13@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
+SUMMARY:Suikerfeest\, het einde van de ramadan (datum onder voorbehoud)
+DESCRIPTION:Rond woensdag 10 maart. Feestdag. Uit de inhaakkalender 2027 
+ van Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Feestdag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-14@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:Pi-dag
+DESCRIPTION:Zondag 14 maart. Themadag. Uit de inhaakkalender 2027 van Hal
+ lo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-15@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270318
+SUMMARY:Verkiezingen voor de Provinciale Staten en de waterschappen
+DESCRIPTION:Woensdag 17 maart. Themadag. Uit de inhaakkalender 2027 van H
+ allo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-16@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:Internationale Dag van het Geluk
+DESCRIPTION:Zaterdag 20 maart. Themadag. Uit de inhaakkalender 2027 van H
+ allo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-17@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:Wereldwaterdag
+DESCRIPTION:Maandag 22 maart. Themadag. Uit de inhaakkalender 2027 van Ha
+ llo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-18@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:Goede Vrijdag
+DESCRIPTION:Vrijdag 26 maart. Feestdag. Uit de inhaakkalender 2027 van Ha
+ llo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Feestdag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-19@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:Eerste paasdag\, en de zomertijd gaat in
+DESCRIPTION:Zondag 28 maart. Feestdag. Uit de inhaakkalender 2027 van Hal
+ lo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Feestdag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-20@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+SUMMARY:Tweede paasdag
+DESCRIPTION:Maandag 29 maart. Feestdag. Uit de inhaakkalender 2027 van Ha
+ llo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Feestdag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-21@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:1 april
+DESCRIPTION:Donderdag 1 april. Themadag. Uit de inhaakkalender 2027 van H
+ allo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-22@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270407
+DTEND;VALUE=DATE:20270408
+SUMMARY:Wereldgezondheidsdag
+DESCRIPTION:Woensdag 7 april. Themadag. Uit de inhaakkalender 2027 van Ha
+ llo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-23@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Secretaressedag
+DESCRIPTION:Donderdag 15 april. Commercieel. Uit de inhaakkalender 2027 v
+ an Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Commercieel
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-24@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270422
+DTEND;VALUE=DATE:20270423
+SUMMARY:Dag van de Aarde
+DESCRIPTION:Donderdag 22 april. Themadag. Uit de inhaakkalender 2027 van 
+ Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-25@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270424
+SUMMARY:Wereldboekendag
+DESCRIPTION:Vrijdag 23 april. Themadag. Uit de inhaakkalender 2027 van Ha
+ llo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-26@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:Begin van de meivakantie
+DESCRIPTION:Zaterdag 24 april. Vakantie. Uit de inhaakkalender 2027 van H
+ allo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Vakantie
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-27@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270426
+DTEND;VALUE=DATE:20270427
+SUMMARY:Koningsnacht
+DESCRIPTION:Maandag 26 april. Feestdag. Uit de inhaakkalender 2027 van Ha
+ llo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Feestdag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-28@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270427
+DTEND;VALUE=DATE:20270428
+SUMMARY:Koningsdag
+DESCRIPTION:Dinsdag 27 april. Feestdag. Uit de inhaakkalender 2027 van Ha
+ llo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Feestdag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-29@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Dag van de Arbeid
+DESCRIPTION:Zaterdag 1 mei. Themadag. Uit de inhaakkalender 2027 van Hall
+ o Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-30@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:Dodenherdenking
+DESCRIPTION:Dinsdag 4 mei. Themadag. Uit de inhaakkalender 2027 van Hallo
+  Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-31@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270505
+DTEND;VALUE=DATE:20270506
+SUMMARY:Bevrijdingsdag
+DESCRIPTION:Woensdag 5 mei. Feestdag. Uit de inhaakkalender 2027 van Hall
+ o Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Feestdag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-32@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:Hemelvaartsdag
+DESCRIPTION:Donderdag 6 mei. Feestdag. Uit de inhaakkalender 2027 van Hal
+ lo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Feestdag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-33@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:Moederdag
+DESCRIPTION:Zondag 9 mei. Commercieel. Uit de inhaakkalender 2027 van Hal
+ lo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Commercieel
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-34@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270512
+DTEND;VALUE=DATE:20270513
+SUMMARY:Dag van de Verpleging
+DESCRIPTION:Woensdag 12 mei. Themadag. Uit de inhaakkalender 2027 van Hal
+ lo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-35@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270518
+SUMMARY:Pinksteren
+DESCRIPTION:Zondag 16 en maandag 17 mei. Feestdag. Uit de inhaakkalender 
+ 2027 van Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Feestdag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-36@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:Offerfeest (datum onder voorbehoud)
+DESCRIPTION:Rond zondag 16 mei. Feestdag. Uit de inhaakkalender 2027 van 
+ Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Feestdag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-37@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:Wereldbijendag
+DESCRIPTION:Donderdag 20 mei. Themadag. Uit de inhaakkalender 2027 van Ha
+ llo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-38@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:Hele maand juni: Eindexamens\, geslaagden en diploma-uitreikingen
+DESCRIPTION:Hele maand. Hele maand. Uit de inhaakkalender 2027 van Hallo 
+ Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Hele maand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-39@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:Begin van de meteorologische zomer
+DESCRIPTION:Dinsdag 1 juni. Themadag. Uit de inhaakkalender 2027 van Hall
+ o Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-40@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270603
+DTEND;VALUE=DATE:20270604
+SUMMARY:Wereldfietsdag
+DESCRIPTION:Donderdag 3 juni. Themadag. Uit de inhaakkalender 2027 van Ha
+ llo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-41@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270606
+SUMMARY:Wereldmilieudag
+DESCRIPTION:Zaterdag 5 juni. Themadag. Uit de inhaakkalender 2027 van Hal
+ lo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-42@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270620
+DTEND;VALUE=DATE:20270621
+SUMMARY:Vaderdag
+DESCRIPTION:Zondag 20 juni. Commercieel. Uit de inhaakkalender 2027 van H
+ allo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Commercieel
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-43@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270621
+DTEND;VALUE=DATE:20270622
+SUMMARY:Internationale Yogadag
+DESCRIPTION:Maandag 21 juni. Themadag. Uit de inhaakkalender 2027 van Hal
+ lo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-44@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270624
+DTEND;VALUE=DATE:20270625
+SUMMARY:Start van het WK voetbal voor vrouwen in Brazilië (tot en met 25
+  juli)
+DESCRIPTION:Donderdag 24 juni. Themadag. Uit de inhaakkalender 2027 van H
+ allo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-45@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:Keti Koti
+DESCRIPTION:Donderdag 1 juli. Feestdag. Uit de inhaakkalender 2027 van Ha
+ llo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Feestdag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-46@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270702
+DTEND;VALUE=DATE:20270703
+SUMMARY:Start van de Tour de France in Edinburgh (tot en met 25 juli)
+DESCRIPTION:Vrijdag 2 juli. Themadag. Uit de inhaakkalender 2027 van Hall
+ o Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-47@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270707
+DTEND;VALUE=DATE:20270708
+SUMMARY:Wereldchocoladedag
+DESCRIPTION:Woensdag 7 juli. Themadag. Uit de inhaakkalender 2027 van Hal
+ lo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-48@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270710
+DTEND;VALUE=DATE:20270711
+SUMMARY:Begin van de zomervakantie in regio Noord (Midden 17 juli\, Zuid 
+ 24 juli)
+DESCRIPTION:Zaterdag 10 juli. Vakantie. Uit de inhaakkalender 2027 van Ha
+ llo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Vakantie
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-49@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270718
+SUMMARY:Wereld Emoji Dag
+DESCRIPTION:Zaterdag 17 juli. Themadag. Uit de inhaakkalender 2027 van Ha
+ llo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-50@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270720
+DTEND;VALUE=DATE:20270724
+SUMMARY:Nijmeegse Vierdaagse
+DESCRIPTION:Dinsdag 20 tot en met vrijdag 23 juli. Themadag. Uit de inhaa
+ kkalender 2027 van Hallo Mia: https://hallomia.ai/blog/inhaakkalender-20
+ 27/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-51@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270731
+SUMMARY:Internationale Dag van de Vriendschap\, en de start van de Tour d
+ e France Femmes (tot en met 7 augustus)
+DESCRIPTION:Vrijdag 30 juli. Themadag. Uit de inhaakkalender 2027 van Hal
+ lo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-52@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:Hele maand augustus: Zomervakantie\, terrasweer en vakantiefoto's
+DESCRIPTION:Hele maand. Hele maand. Uit de inhaakkalender 2027 van Hallo 
+ Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Hele maand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-53@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270808
+DTEND;VALUE=DATE:20270809
+SUMMARY:Internationale Kattendag
+DESCRIPTION:Zondag 8 augustus. Themadag. Uit de inhaakkalender 2027 van H
+ allo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-54@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270813
+DTEND;VALUE=DATE:20270814
+SUMMARY:Vrijdag de dertiende
+DESCRIPTION:Vrijdag 13 augustus. Themadag. Uit de inhaakkalender 2027 van
+  Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-55@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270819
+DTEND;VALUE=DATE:20270820
+SUMMARY:Wereldfotografiedag
+DESCRIPTION:Donderdag 19 augustus. Themadag. Uit de inhaakkalender 2027 v
+ an Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-56@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270823
+DTEND;VALUE=DATE:20270824
+SUMMARY:De scholen in regio Noord beginnen weer (Midden 30 augustus\, Zui
+ d 6 september)
+DESCRIPTION:Maandag 23 augustus. Vakantie. Uit de inhaakkalender 2027 van
+  Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Vakantie
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-57@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270826
+DTEND;VALUE=DATE:20270827
+SUMMARY:Internationale Hondendag
+DESCRIPTION:Donderdag 26 augustus. Themadag. Uit de inhaakkalender 2027 v
+ an Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-58@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:Begin van de meteorologische herfst
+DESCRIPTION:Woensdag 1 september. Themadag. Uit de inhaakkalender 2027 va
+ n Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-59@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270913
+SUMMARY:Open Monumentendag
+DESCRIPTION:Zaterdag 11 en zondag 12 september. Themadag. Uit de inhaakka
+ lender 2027 van Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-60@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270921
+DTEND;VALUE=DATE:20270922
+SUMMARY:Prinsjesdag
+DESCRIPTION:Dinsdag 21 september. Themadag. Uit de inhaakkalender 2027 va
+ n Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-61@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270926
+SUMMARY:Burendag
+DESCRIPTION:Zaterdag 25 september. Themadag. Uit de inhaakkalender 2027 v
+ an Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-62@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271002
+SUMMARY:Hele maand oktober: Stoptober
+DESCRIPTION:Hele maand. Hele maand. Uit de inhaakkalender 2027 van Hallo 
+ Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Hele maand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-63@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271002
+SUMMARY:Internationale Dag van de Koffie
+DESCRIPTION:Vrijdag 1 oktober. Themadag. Uit de inhaakkalender 2027 van H
+ allo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-64@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20271004
+DTEND;VALUE=DATE:20271005
+SUMMARY:Dierendag
+DESCRIPTION:Maandag 4 oktober. Themadag. Uit de inhaakkalender 2027 van H
+ allo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-65@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20271005
+DTEND;VALUE=DATE:20271006
+SUMMARY:Dag van de Leraar
+DESCRIPTION:Dinsdag 5 oktober. Themadag. Uit de inhaakkalender 2027 van H
+ allo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-66@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20271010
+DTEND;VALUE=DATE:20271011
+SUMMARY:Dag van de Duurzaamheid
+DESCRIPTION:Zondag 10 oktober. Themadag. Uit de inhaakkalender 2027 van H
+ allo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-67@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20271016
+DTEND;VALUE=DATE:20271101
+SUMMARY:Herfstvakantie (verschilt per regio)
+DESCRIPTION:16 tot en met 31 oktober. Vakantie. Uit de inhaakkalender 202
+ 7 van Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Vakantie
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-68@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20271016
+DTEND;VALUE=DATE:20271017
+SUMMARY:Wereldvoedseldag
+DESCRIPTION:Zaterdag 16 oktober. Themadag. Uit de inhaakkalender 2027 van
+  Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-69@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271101
+SUMMARY:Halloween\, en de wintertijd gaat in
+DESCRIPTION:Zondag 31 oktober. Commercieel. Uit de inhaakkalender 2027 va
+ n Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Commercieel
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-70@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:Hele maand november: Movember
+DESCRIPTION:Hele maand. Hele maand. Uit de inhaakkalender 2027 van Hallo 
+ Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Hele maand
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-71@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20271110
+DTEND;VALUE=DATE:20271111
+SUMMARY:Dag van de Mantelzorg
+DESCRIPTION:Woensdag 10 november. Themadag. Uit de inhaakkalender 2027 va
+ n Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-72@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20271111
+DTEND;VALUE=DATE:20271112
+SUMMARY:Sint-Maarten en Singles Day
+DESCRIPTION:Donderdag 11 november. Commercieel. Uit de inhaakkalender 202
+ 7 van Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Commercieel
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-74@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20271119
+DTEND;VALUE=DATE:20271120
+SUMMARY:Dag van de Ondernemer
+DESCRIPTION:Vrijdag 19 november. Themadag. Uit de inhaakkalender 2027 van
+  Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-75@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20271126
+DTEND;VALUE=DATE:20271127
+SUMMARY:Black Friday
+DESCRIPTION:Vrijdag 26 november. Commercieel. Uit de inhaakkalender 2027 
+ van Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Commercieel
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-76@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20271129
+DTEND;VALUE=DATE:20271130
+SUMMARY:Cyber Monday
+DESCRIPTION:Maandag 29 november. Commercieel. Uit de inhaakkalender 2027 
+ van Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Commercieel
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-77@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20271130
+DTEND;VALUE=DATE:20271201
+SUMMARY:Giving Tuesday
+DESCRIPTION:Dinsdag 30 november. Themadag. Uit de inhaakkalender 2027 van
+  Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-78@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20271201
+DTEND;VALUE=DATE:20271202
+SUMMARY:Begin van de meteorologische winter
+DESCRIPTION:Woensdag 1 december. Themadag. Uit de inhaakkalender 2027 van
+  Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-79@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20271205
+DTEND;VALUE=DATE:20271206
+SUMMARY:Pakjesavond
+DESCRIPTION:Zondag 5 december. Feestdag. Uit de inhaakkalender 2027 van H
+ allo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Feestdag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-80@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20271207
+DTEND;VALUE=DATE:20271208
+SUMMARY:Nationale Vrijwilligersdag
+DESCRIPTION:Dinsdag 7 december. Themadag. Uit de inhaakkalender 2027 van 
+ Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-81@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20271210
+DTEND;VALUE=DATE:20271211
+SUMMARY:Paarse Vrijdag
+DESCRIPTION:Vrijdag 10 december. Themadag. Uit de inhaakkalender 2027 van
+  Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Themadag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-82@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271227
+SUMMARY:Kerst\, en het begin van de kerstvakantie (tot en met 9 januari 2
+ 028)
+DESCRIPTION:Zaterdag 25 en zondag 26 december. Feestdag. Uit de inhaakkal
+ ender 2027 van Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Feestdag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:inhaak2027-83@hallomia.ai
+DTSTAMP:20261216T090000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Oudjaarsdag
+DESCRIPTION:Vrijdag 31 december. Feestdag. Uit de inhaakkalender 2027 van
+  Hallo Mia: https://hallomia.ai/blog/inhaakkalender-2027/
+CATEGORIES:Feestdag
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

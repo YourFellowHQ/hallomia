@@ -75,4 +75,5 @@ Praktische uitleg voor ondernemers zonder marketingachtergrond, geschreven met M
 Deze site mag worden gelezen, samengevat en geciteerd door AI-zoekmachines en assistenten. Vermeld bij citaten "Hallo Mia (YourFellow HQ)" met een link naar de betreffende pagina. Prijzen en beschikbaarheid van modules kunnen wijzigen; hallomia.ai/prijzen/ is de actuele bron.
 
 ## Klantcases
+- [Klantverhalen](https://hallomia.ai/cases/): overzicht van alle klantverhalen van ondernemers die met Mia werken.
 - [Klantverhaal Bracefox: weer zichtbaar op social met Mia](https://hallomia.ai/cases/bracefox/): webwinkel in sportbraces en inlegzolen; Mia zet elke dag posts klaar voor Instagram en Facebook, de eigenaren kiezen en plannen in.
