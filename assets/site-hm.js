@@ -262,13 +262,13 @@
     +     '<div class="col"><h5>Aan de slag</h5>'
     +       '<a href="https://app.yourfellow.nl/?bron=site-footer">Registreren</a>'
     +       '<a href="'+R+'contact/">Contact</a>'
-    +       '<a href="'+R+'aanmelden/">Inloggen</a>'
+    +       '<a href="https://app.yourfellow.nl/">Inloggen</a>'
     +       '<a href="'+R+'vragen/#privacy">Privacy &amp; data</a>'
     +     '</div>'
     +   '</div>'
     +   '<div class="bottom">'
-    +     '<div>&copy; 2026 Hallo Mia, vanaf &euro;66 p/m excl. btw</div>'
-    +     '<div class="links"><a href="'+R+'vragen/">Privacy</a><a href="'+R+'vragen/">Voorwaarden</a><a href="#" data-cookie-voorkeur>Cookies</a><a href="'+HOME+'">Home</a></div>'
+    +     '<div>&copy; 2026 Hallo Mia, vanaf &euro;66 p/m excl. btw<br><span style="opacity:.75">YourFellow B.V. &middot; Noordhaven 50, 4761 DB Zevenbergen</span></div>'
+    +     '<div class="links"><a href="https://yourfellow.nl/privacy-policy/">Privacy</a><a href="'+R+'vragen/">Voorwaarden</a><a href="#" data-cookie-voorkeur>Cookies</a><a href="'+HOME+'">Home</a></div>'
     +   '</div>'
     + '</div></footer>';
 

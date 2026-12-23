@@ -68,7 +68,7 @@
 .ik-next>span{font-weight:700;white-space:nowrap}
 .ik-next>div{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0}
 .ik-next>div::-webkit-scrollbar{display:none}
-.ik main .ik-next a{flex:0 0 auto;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;padding:5px 10px;border-radius:20px;background:#E9FFF9;border:1px solid #8FE3D0;font-size:12.5px}
+.ik main .ik-next a{flex:0 0 auto;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none;padding:5px 10px;border-radius:20px;background:#E9FFF9;border:1px solid #8FE3D0;font-size:12.5px}
 .ik-next a b{font-weight:700}
 .ik-sec{padding:64px 0}
 .ik-sec h2,.ik-end h2{font-size:clamp(26px,3.2vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:0;text-wrap:balance}
@@ -203,9 +203,10 @@
 .ik-bar-in{flex-direction:row;align-items:center;gap:18px}
 .ik-months{margin:0;padding:0;flex:0 0 auto}
 .ik-next{flex:1 1 0;justify-content:flex-end;font-size:13px}
-.ik main .ik-next a{max-width:150px;padding:7px 11px}
+.ik main .ik-next a{max-width:none;padding:7px 11px}
+.ik-next>div{flex-wrap:wrap;overflow:hidden;max-height:34px;justify-content:flex-start}
 }
-@media(min-width:1000px) and (max-width:1339px){.ik-next>span{display:none}.ik main .ik-next a:nth-child(n+2){display:none}.ik main .ik-next a{max-width:230px}}
+@media(min-width:1000px) and (max-width:1339px){.ik-next>span{display:none}.ik main .ik-next a:nth-child(n+2){display:none}.ik main .ik-next a{max-width:none}}
 @media(max-width:700px){.ik .wrap{padding-left:20px;padding-right:20px}.ik-months{margin:0 -20px;padding:0 20px}.ik-next>span{display:none}}
 </style>
 <link rel="stylesheet" href="../../assets/site-light.css">
@@ -249,7 +250,7 @@
 
 <nav class="ik-bar" aria-label="Maanden"><div class="wrap ik-bar-in">
 <div class="ik-months"><a href="#januari">jan</a><a href="#februari">feb</a><a href="#maart">maa</a><a href="#april">apr</a><a href="#mei">mei</a><a href="#juni">jun</a><a href="#juli">jul</a><a href="#augustus">aug</a><a href="#september">sep</a><a href="#oktober">okt</a><a href="#november">nov</a><a href="#december">dec</a></div>
-<div class="ik-next"><span>Eerstvolgende momenten</span><div id="ik-next"><a href="#januari"><b>1 januari</b> Nieuwjaarsdag</a><a href="#januari"><b>6 januari</b> Driekoningen</a><a href="#januari"><b>18 januari</b> Blue Monday</a></div></div>
+<div class="ik-next"><span>Eerstvolgend</span><div id="ik-next"><a href="#januari"><b>1 januari</b> Nieuwjaarsdag</a><a href="#januari"><b>6 januari</b> Driekoningen</a><a href="#januari"><b>18 januari</b> Blue Monday</a></div></div>
 </div></nav>
 
 <section class="section ik-sec"><div class="wrap ik-two">
